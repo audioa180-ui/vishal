@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Notes Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .logo-container {
+      margin-top: 60px;
+      animation: fadeIn 2s ease-in-out, scaleUp 2s ease-in-out;
+    }
+    .logo-container img {
+      width: 300px;
+      height: auto;
+      box-shadow: 0 0 30px rgba(255,255,255,0.4);
+    }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes scaleUp { from {transform: scale(0.5);} to {transform: scale(1);} }
+    .credits {
+      margin-top: 20px;
+      font-size: 14px;
+      opacity: 0.8;
+      animation: fadeIn 3s ease-in-out;
+    }
+    h1 {
+      margin-top: 40px;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: slideDown 2s ease-in-out;
+    }
+    @keyframes slideDown { from {transform: translateY(-50px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+    .menu {
+      margin: 30px auto;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .menu button, .units a {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .menu button:hover, .units a:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #24c6dc, #514a9d);
+    }
+    .subjects { margin-top: 40px; animation: fadeIn 3s ease-in-out; }
+    .units {
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 80%;
+      max-width: 600px;
+    }
+    footer { margin-top: 50px; font-size: 13px; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <!-- Logo -->
+  <div class="logo-container">
+    <img src="logo.png" alt="University Logo">
+    <div class="credits">
+      <p>Created by Vishal and Group</p>
+      <p>Supported by CSE Department</p>
+    </div>
+  </div>
+
+  <!-- Heading -->
+  <h1>College Notes Portal</h1>
+
+  <!-- B.Tech Year Menu -->
+  <div class="menu">
+    <button onclick="showSubjects('btech1')">B.Tech 1st Year</button>
+    <button onclick="showSubjects('btech2')">B.Tech 2nd Year</button>
+    <button onclick="showSubjects('btech3')">B.Tech 3rd Year</button>
+  </div>
+
+  <!-- Subjects -->
+  <div id="btech1" class="subjects" style="display:none;">
+    <h2>B.Tech 1st Semester Subjects</h2>
+    <div class="menu">
+      <button>Maths</button>
+      <button>DLD</button>
+      <button>CF</button>
+      <button onclick="showSubjects('cNotes')">C</button>
+      <button>EVS</button>
+    </div>
+  </div>
+
+  <!-- C Notes (Units 3–5) -->
+  <div id="cNotes" class="subjects" style="display:none;">
+    <h2>C Language Notes - B.Tech 1st Sem</h2>
+    <div class="units">
+      <a href="notes_text_only/QUESTIONCBANK(C_PROGRAMMING).docx" target="_blank">QUESTIONBANK</a>
+      <a href="notes_text_only/C Language notes.docx"target="_blank">Unit 1</a>
+      <a href="notes_text_only/Unit3-Arrays.docx" target="_blank">Unit 3: Arrays</a>
+      <a href="notes_text_only/Unit-4c language.docx" target="_blank">Unit 4: Functions</a>
+      <a href="notes_text_only/unit-5 NOTES CPROGRAM.docx" target="_blank">Unit 5: Strings</a>
+    </div>
+  </div>
+
+  <div id="btech2" class="subjects" style="display:none;">
+    <h2>B.Tech 2nd Year Notes</h2>
+    <p>Notes coming soon...</p>
+  </div>
+
+  <div id="btech3" class="subjects" style="display:none;">
+    <h2>B.Tech 3rd Year Notes</h2>
+    <p>Notes coming soon...</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>&copy; thankyou guyz for supporting.</footer>
+
+  <!-- Script -->
+  <script>
+    function showSubjects(id) {
+      let sections = document.querySelectorAll('.subjects');
+      sections.forEach(sec => sec.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+  </script>
+</body>
+</html>
